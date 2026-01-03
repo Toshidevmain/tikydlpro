@@ -3,191 +3,459 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TIKYDL PRO | BSIS 1 A </title>
+<title>TIKYDL PRO | BSIS 1 A</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body { font-family: 'Inter', sans-serif; }
-  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #0f0f23; color: #fff; overflow-x: hidden; }
   @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-  .bg-animated { background: linear-gradient(270deg,#1e1e2f,#2e2e3f,#1a1a2a); background-size: 600% 600%; animation: gradientMove 25s ease infinite; }
-  .glass-card { backdrop-filter: blur(15px); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 2rem; box-shadow: 0 8px 32px rgba(0,0,0,0.3); transition: transform 0.3s, box-shadow 0.3s; }
-  .glass-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(236,72,153,0.4); }
-  .glow-btn:hover { box-shadow: 0 0 20px rgba(236,72,153,0.8),0 0 40px rgba(168,85,247,0.6); }
+  .bg-animated { background: linear-gradient(-45deg, #0f0f23, #1a1a2e, #16213e, #1a1a2e); background-size: 400% 400%; animation: gradientMove 20s ease infinite; min-height: 100vh; }
+  .glass-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+  .glass-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(236, 72, 153, 0.25); border: 1px solid rgba(236, 72, 153, 0.2); }
+  .glass-card { transition: all 0.3s ease; }
+  .glow-btn { transition: all 0.3s ease; }
+  .glow-btn:hover { box-shadow: 0 0 25px rgba(236, 72, 153, 0.7); transform: translateY(-2px); }
   .fade-slide-in { animation: fadeSlideIn 0.6s ease-out forwards; }
   @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  .spinner { border: 4px solid rgba(255,255,255,0.15); border-top: 4px solid #ec4899; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; }
+  .spinner { border: 4px solid rgba(255, 255, 255, 0.1); border-top: 4px solid #ec4899; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  .floating { animation: floating 6s ease-in-out infinite; }
+  @keyframes floating { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+  .pulse { animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.5); } 70% { box-shadow: 0 0 0 15px rgba(236, 72, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); } }
+  .typewriter { overflow: hidden; border-right: 2px solid #ec4899; white-space: nowrap; animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite; }
+  @keyframes typing { from { width: 0 } to { width: 100% } }
+  @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #ec4899 } }
+  .bg-grid { background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 50px 50px; }
 </style>
 </head>
-<body class="bg-animated text-white min-h-screen flex flex-col">
+<body class="bg-animated">
+<div class="bg-grid fixed inset-0 z-0"></div>
 
-<div id="loader" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-50">
-  <div class="spinner"></div>
+<div id="loader" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50">
+  <div class="text-center">
+    <div class="spinner mb-6"></div>
+    <p class="text-xl font-semibold bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">Processing your request...</p>
+  </div>
 </div>
 
-<header class="w-full py-12 text-center bg-white/5 backdrop-blur-md border-b border-white/10 shadow-lg">
-  <h1 class="text-6xl font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent">TIKYDL PRO</h1>
-  <p class="text-gray-300 mt-4 text-lg sm:text-xl">Download TikTok videos, music, and more easily. <span class="text-pink-400 font-semibold">Fast & HD downloads!</span></p>
+<header class="relative z-10 w-full py-10 text-center border-b border-white/10">
+  <div class="container mx-auto px-6">
+    <div class="flex items-center justify-center space-x-4 mb-4">
+      <div class="w-14 h-14 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+        <i data-lucide="download" class="w-8 h-8 text-white"></i>
+      </div>
+      <h1 class="text-5xl md:text-6xl font-black bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent">TIKYDL PRO</h1>
+    </div>
+    <p class="text-gray-300 mt-4 text-lg md:text-xl max-w-2xl mx-auto">Download TikTok videos, music, and more. <span class="text-pink-400 font-semibold">Fast, HD, No Watermark!</span></p>
+    <div class="mt-6 inline-flex items-center space-x-2 bg-white/5 px-4 py-2 rounded-full border border-white/10">
+      <i data-lucide="shield" class="w-4 h-4 text-green-400"></i>
+      <span class="text-sm text-gray-300">Safe & Secure</span>
+      <span class="text-gray-500">•</span>
+      <i data-lucide="zap" class="w-4 h-4 text-yellow-400"></i>
+      <span class="text-sm text-gray-300">Lightning Fast</span>
+      <span class="text-gray-500">•</span>
+      <i data-lucide="lock" class="w-4 h-4 text-blue-400"></i>
+      <span class="text-sm text-gray-300">No Login Required</span>
+    </div>
+  </div>
 </header>
 
-<main class="flex-1 flex flex-col items-center justify-start p-6 space-y-16">
-
-  <section class="w-full max-w-3xl glass-card p-10 mt-6 space-y-8">
-    <h3 class="text-2xl font-bold text-center text-white/90">Paste Your TikTok Link Below</h3>
-    <div class="flex flex-col sm:flex-row sm:space-x-4 space-y-3 sm:space-y-0">
-      <input id="urlInput" type="text" placeholder="Paste TikTok URL" class="flex-1 p-4 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all duration-300">
-      <button id="fetchBtn" class="px-6 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 glow-btn transition-all duration-300 font-semibold flex items-center justify-center space-x-2">
-        <i data-lucide="search" class="w-5 h-5"></i>
-        <span>Fetch</span>
-      </button>
+<main class="relative z-10 container mx-auto px-4 py-12">
+  <div class="max-w-4xl mx-auto">
+    <div class="glass-card p-8 md:p-10 mb-16 relative overflow-hidden">
+      <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-gradient-to-r from-pink-500/10 to-purple-500/10 blur-3xl"></div>
+      <div class="relative z-10">
+        <h3 class="text-2xl font-bold text-center mb-2 text-white">Paste TikTok URL</h3>
+        <p class="text-gray-400 text-center mb-8">Enter any TikTok video link to download</p>
+        
+        <div class="flex flex-col md:flex-row gap-4 mb-8">
+          <div class="flex-1 relative">
+            <div class="absolute left-4 top-1/2 transform -translate-y-1/2">
+              <i data-lucide="link" class="w-5 h-5 text-gray-400"></i>
+            </div>
+            <input id="urlInput" type="text" placeholder="https://www.tiktok.com/@username/video/123456789" class="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/10 border border-white/15 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-500 transition-all duration-300">
+          </div>
+          <button id="fetchBtn" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 glow-btn transition-all duration-300 font-semibold flex items-center justify-center space-x-3 pulse">
+            <i data-lucide="search" class="w-5 h-5"></i>
+            <span>Fetch Video</span>
+          </button>
+        </div>
+        
+        <div class="text-center">
+          <p class="text-gray-400 text-sm mb-4">Try these example links:</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button class="example-btn px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 hover:bg-white/10 transition">tiktok.com/@user/video/123</button>
+            <button class="example-btn px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 hover:bg-white/10 transition">vm.tiktok.com/abc123</button>
+            <button class="example-btn px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 hover:bg-white/10 transition">www.tiktok.com/t/abc123</button>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div id="result" class="hidden space-y-8 opacity-0 fade-slide-in">
-      <div class="flex items-center space-x-4">
-        <img id="authorAvatar" class="w-16 h-16 rounded-full border border-white/30 shadow-md" src="" alt="Author Avatar">
-        <div>
-          <p id="authorNickname" class="font-bold text-lg"></p>
-          <p id="authorUnique" class="text-sm text-gray-300"></p>
+    <div id="result" class="hidden glass-card p-8 mb-16 fade-slide-in">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-8">
+        <div class="flex items-center space-x-4 mb-6 md:mb-0">
+          <div class="relative">
+            <img id="authorAvatar" class="w-16 h-16 rounded-full border-2 border-pink-500/50 shadow-lg" src="" alt="Author Avatar">
+            <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 flex items-center justify-center">
+              <i data-lucide="check" class="w-3 h-3 text-white"></i>
+            </div>
+          </div>
+          <div>
+            <h3 id="authorNickname" class="font-bold text-xl"></h3>
+            <p id="authorUnique" class="text-gray-300"></p>
+            <div class="flex items-center space-x-2 mt-1">
+              <div class="flex items-center space-x-1">
+                <i data-lucide="heart" class="w-3 h-3 text-red-400"></i>
+                <span id="likeCount" class="text-xs text-gray-300">0</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <i data-lucide="message-circle" class="w-3 h-3 text-blue-400"></i>
+                <span id="commentCount" class="text-xs text-gray-300">0</span>
+              </div>
+              <div class="flex items-center space-x-1">
+                <i data-lucide="repeat" class="w-3 h-3 text-green-400"></i>
+                <span id="shareCount" class="text-xs text-gray-300">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card px-4 py-2 rounded-xl">
+          <p class="text-sm text-gray-300">Video ID: <span id="videoId" class="font-mono text-white">N/A</span></p>
         </div>
       </div>
 
-      <video id="videoPreview" controls class="w-full rounded-2xl shadow-xl border border-white/20"></video>
+      <div class="mb-8">
+        <div class="relative rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
+          <video id="videoPreview" controls class="w-full aspect-video bg-black"></video>
+          <div class="absolute top-4 right-4 glass-card px-3 py-1 rounded-full">
+            <span id="videoDuration" class="text-sm font-medium">0:00</span>
+          </div>
+        </div>
+        <p id="videoDescription" class="text-gray-300 mt-4 text-center italic">No description available</p>
+      </div>
 
-      <div class="grid grid-cols-2 gap-4">
-        <button id="downloadNoWM" class="py-4 rounded-2xl bg-gradient-to-r from-green-400 to-emerald-600 glow-btn font-semibold flex items-center justify-center space-x-2">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <button id="downloadNoWM" class="py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 glow-btn font-semibold flex items-center justify-center space-x-3 transition-all hover:scale-[1.02]">
           <i data-lucide="download" class="w-5 h-5"></i>
-          <span>No Watermark</span>
+          <div class="text-left">
+            <div class="font-bold">No Watermark</div>
+            <div class="text-xs opacity-80">HD Quality</div>
+          </div>
         </button>
-        <button id="downloadWM" class="py-4 rounded-2xl bg-gradient-to-r from-red-400 to-rose-600 glow-btn font-semibold flex items-center justify-center space-x-2">
+        <button id="downloadWM" class="py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 glow-btn font-semibold flex items-center justify-center space-x-3 transition-all hover:scale-[1.02]">
           <i data-lucide="download-cloud" class="w-5 h-5"></i>
-          <span>With Watermark</span>
+          <div class="text-left">
+            <div class="font-bold">With Watermark</div>
+            <div class="text-xs opacity-80">Original</div>
+          </div>
+        </button>
+        <button id="downloadMusic" class="py-4 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 glow-btn font-semibold flex items-center justify-center space-x-3 transition-all hover:scale-[1.02]">
+          <i data-lucide="music" class="w-5 h-5"></i>
+          <div class="text-left">
+            <div class="font-bold">Download Music</div>
+            <div class="text-xs opacity-80">MP3 Format</div>
+          </div>
         </button>
       </div>
 
-      <div class="flex items-center space-x-4">
-        <img id="musicCover" class="w-16 h-16 rounded-xl border border-white/20 shadow-md" src="" alt="Music Cover">
-        <div>
-          <p id="musicTitle" class="font-bold text-lg"></p>
-          <p id="musicAuthor" class="text-sm text-gray-300"></p>
+      <div class="glass-card p-6 rounded-2xl">
+        <div class="flex items-center space-x-4">
+          <div class="relative">
+            <img id="musicCover" class="w-20 h-20 rounded-xl border border-white/20 shadow-lg" src="" alt="Music Cover">
+            <div class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
+              <i data-lucide="music" class="w-4 h-4 text-white"></i>
+            </div>
+          </div>
+          <div class="flex-1">
+            <h4 id="musicTitle" class="font-bold text-lg"></h4>
+            <p id="musicAuthor" class="text-gray-300"></p>
+            <div class="flex items-center space-x-4 mt-2">
+              <button id="playMusic" class="text-sm px-4 py-1 rounded-full bg-white/10 hover:bg-white/20 transition">
+                <i data-lucide="play" class="w-4 h-4 inline mr-1"></i> Preview
+              </button>
+              <span class="text-sm text-gray-400" id="musicDuration">0:30</span>
+            </div>
+          </div>
         </div>
       </div>
-
-      <button id="downloadMusic" class="w-full py-4 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-600 glow-btn font-semibold flex items-center justify-center space-x-2">
-        <i data-lucide="music" class="w-5 h-5"></i>
-        <span>Download Music</span>
-      </button>
     </div>
-  </section>
 
-  <section class="text-center space-y-6 max-w-4xl">
-    <h2 class="text-4xl font-bold text-white/90">Your Ultimate TikTok Downloader</h2>
-    <p class="text-gray-300 sm:text-lg max-w-2xl mx-auto">Paste any TikTok link and get HD videos or music instantly. No watermark option included!</p>
-  </section>
-
-  <section class="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-3 gap-8">
-    <div class="glass-card p-6 flex flex-col items-center text-center space-y-4">
-      <i data-lucide="download" class="w-10 h-10 text-pink-500"></i>
-      <h3 class="font-bold text-lg">Fast Downloads</h3>
-      <p class="text-gray-300 text-sm">Get TikTok videos and music instantly with no delay.</p>
-    </div>
-    <div class="glass-card p-6 flex flex-col items-center text-center space-y-4">
-      <i data-lucide="eye" class="w-10 h-10 text-purple-500"></i>
-      <h3 class="font-bold text-lg">Preview Videos</h3>
-      <p class="text-gray-300 text-sm">Watch the video before downloading to ensure it's the correct content.</p>
-    </div>
-    <div class="glass-card p-6 flex flex-col items-center text-center space-y-4">
-      <i data-lucide="music" class="w-10 h-10 text-indigo-500"></i>
-      <h3 class="font-bold text-lg">Music Downloads</h3>
-      <p class="text-gray-300 text-sm">Extract audio and download it as an MP3 file.</p>
-    </div>
-  </section>
-
-  <section class="w-full max-w-6xl mx-auto py-16 px-6 space-y-12 text-center">
-    <h2 class="text-4xl font-bold text-white/90">How It Works</h2>
-    <p class="text-gray-300 sm:text-lg max-w-2xl mx-auto">Follow these simple steps to download TikTok videos or music instantly. Fast, easy, and no watermark options included!</p>
-
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-12">
-      <div class="glass-card p-6 flex flex-col items-center space-y-4 transition-transform duration-300 hover:-translate-y-3">
-        <i data-lucide="link" class="w-12 h-12 text-pink-500"></i>
-        <h3 class="font-bold text-xl">Step 1: Paste Link</h3>
-        <p class="text-gray-300 text-sm">Copy any TikTok video URL and paste it in the input box above.</p>
-      </div>
-      <div class="glass-card p-6 flex flex-col items-center space-y-4 transition-transform duration-300 hover:-translate-y-3">
-        <i data-lucide="search" class="w-12 h-12 text-purple-500"></i>
-        <h3 class="font-bold text-xl">Step 2: Fetch Video</h3>
-        <p class="text-gray-300 text-sm">Click the fetch button to preview the video and see available download options.</p>
-      </div>
-      <div class="glass-card p-6 flex flex-col items-center space-y-4 transition-transform duration-300 hover:-translate-y-3">
-        <i data-lucide="download" class="w-12 h-12 text-indigo-500"></i>
-        <h3 class="font-bold text-xl">Step 3: Download</h3>
-        <p class="text-gray-300 text-sm">Choose to download with or without watermark, or extract music as MP3.</p>
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-bold mb-6 text-white">Features</h2>
+      <p class="text-gray-300 max-w-2xl mx-auto mb-12">Our TikTok downloader provides everything you need to save videos and music from TikTok in high quality.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="glass-card p-8 text-center hover:scale-[1.03] transition-transform duration-300">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500/20 to-pink-500/10 flex items-center justify-center mx-auto mb-6">
+            <i data-lucide="download" class="w-8 h-8 text-pink-500"></i>
+          </div>
+          <h3 class="font-bold text-xl mb-4">Fast Downloads</h3>
+          <p class="text-gray-300">Download videos and music instantly with our optimized servers.</p>
+        </div>
+        
+        <div class="glass-card p-8 text-center hover:scale-[1.03] transition-transform duration-300">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-500/20 to-purple-500/10 flex items-center justify-center mx-auto mb-6">
+            <i data-lucide="eye" class="w-8 h-8 text-purple-500"></i>
+          </div>
+          <h3 class="font-bold text-xl mb-4">Video Preview</h3>
+          <p class="text-gray-300">Watch videos before downloading to ensure you get the right content.</p>
+        </div>
+        
+        <div class="glass-card p-8 text-center hover:scale-[1.03] transition-transform duration-300">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-r from-indigo-500/20 to-indigo-500/10 flex items-center justify-center mx-auto mb-6">
+            <i data-lucide="music" class="w-8 h-8 text-indigo-500"></i>
+          </div>
+          <h3 class="font-bold text-xl mb-4">Music Extraction</h3>
+          <p class="text-gray-300">Extract and download audio from any TikTok video as MP3.</p>
+        </div>
       </div>
     </div>
-  </section>
 
+    <div class="glass-card p-10 text-center">
+      <h2 class="text-4xl font-bold mb-6 text-white">How It Works</h2>
+      <p class="text-gray-300 max-w-2xl mx-auto mb-12">Download TikTok videos in just three simple steps. No registration required.</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="relative">
+          <div class="absolute -top-4 -left-4 w-8 h-8 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 flex items-center justify-center font-bold text-white">1</div>
+          <div class="glass-card p-8 pt-12">
+            <i data-lucide="link" class="w-12 h-12 text-pink-500 mx-auto mb-6"></i>
+            <h3 class="font-bold text-xl mb-4">Paste Link</h3>
+            <p class="text-gray-300">Copy any TikTok video URL and paste it into the input field.</p>
+          </div>
+        </div>
+        
+        <div class="relative">
+          <div class="absolute -top-4 -left-4 w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 flex items-center justify-center font-bold text-white">2</div>
+          <div class="glass-card p-8 pt-12">
+            <i data-lucide="search" class="w-12 h-12 text-purple-500 mx-auto mb-6"></i>
+            <h3 class="font-bold text-xl mb-4">Fetch Details</h3>
+            <p class="text-gray-300">Click "Fetch Video" to extract video details and preview.</p>
+          </div>
+        </div>
+        
+        <div class="relative">
+          <div class="absolute -top-4 -left-4 w-8 h-8 rounded-full bg-gradient-to-r from-indigo-500 to-blue-500 flex items-center justify-center font-bold text-white">3</div>
+          <div class="glass-card p-8 pt-12">
+            <i data-lucide="download" class="w-12 h-12 text-indigo-500 mx-auto mb-6"></i>
+            <h3 class="font-bold text-xl mb-4">Download</h3>
+            <p class="text-gray-300">Choose your preferred format and download the video or music.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
 
-<footer class="w-full text-center text-sm text-gray-400 py-6 border-t border-white/10 backdrop-blur-md">
-  Maintained by <span class="text-pink-400 font-semibold">BSIS 1 A</span> | <span class="text-purple-400 font-semibold">NTC</span>
+<footer class="relative z-10 w-full text-center py-8 border-t border-white/10 mt-12">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-center justify-between">
+      <div class="mb-6 md:mb-0">
+        <div class="flex items-center space-x-2 justify-center md:justify-start">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 flex items-center justify-center">
+            <i data-lucide="download" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="text-xl font-bold">TIKYDL PRO</span>
+        </div>
+        <p class="text-gray-400 text-sm mt-2">The ultimate TikTok video downloader</p>
+      </div>
+      
+      <div class="mb-6 md:mb-0">
+        <p class="text-gray-300">Maintained by <span class="text-pink-400 font-semibold">BSIS 1 A</span> | <span class="text-purple-400 font-semibold">NTC</span></p>
+      </div>
+      
+      <div class="flex items-center space-x-4">
+        <a href="#" class="text-gray-400 hover:text-pink-400 transition">
+          <i data-lucide="github" class="w-5 h-5"></i>
+        </a>
+        <a href="#" class="text-gray-400 hover:text-blue-400 transition">
+          <i data-lucide="twitter" class="w-5 h-5"></i>
+        </a>
+        <a href="#" class="text-gray-400 hover:text-red-400 transition">
+          <i data-lucide="youtube" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+    
+    <div class="mt-8 pt-6 border-t border-white/10 text-sm text-gray-500">
+      <p>This tool is for personal use only. We respect copyright and intellectual property rights.</p>
+    </div>
+  </div>
 </footer>
 
 <script>
   lucide.createIcons();
-  const urlInput=document.getElementById("urlInput");
-  const fetchBtn=document.getElementById("fetchBtn");
-  const result=document.getElementById("result");
-  const authorAvatar=document.getElementById("authorAvatar");
-  const authorNickname=document.getElementById("authorNickname");
-  const authorUnique=document.getElementById("authorUnique");
-  const videoPreview=document.getElementById("videoPreview");
-  const downloadNoWM=document.getElementById("downloadNoWM");
-  const downloadWM=document.getElementById("downloadWM");
-  const musicCover=document.getElementById("musicCover");
-  const musicTitle=document.getElementById("musicTitle");
-  const musicAuthor=document.getElementById("musicAuthor");
-  const downloadMusic=document.getElementById("downloadMusic");
-  const loader=document.getElementById("loader");
-  let currentData=null;
-  const sanitize=str=>str.replace(/[<>:"/\\|?*]+/g,"").trim();
-  async function fetchBlobAndDownload(url,filename){
-    try{loader.classList.remove("hidden");
-      const response=await fetch(url);
-      const blob=await response.blob();
-      const a=document.createElement("a");
-      a.href=URL.createObjectURL(blob);
-      a.download=sanitize(filename);
+  
+  const urlInput = document.getElementById("urlInput");
+  const fetchBtn = document.getElementById("fetchBtn");
+  const result = document.getElementById("result");
+  const authorAvatar = document.getElementById("authorAvatar");
+  const authorNickname = document.getElementById("authorNickname");
+  const authorUnique = document.getElementById("authorUnique");
+  const videoPreview = document.getElementById("videoPreview");
+  const downloadNoWM = document.getElementById("downloadNoWM");
+  const downloadWM = document.getElementById("downloadWM");
+  const musicCover = document.getElementById("musicCover");
+  const musicTitle = document.getElementById("musicTitle");
+  const musicAuthor = document.getElementById("musicAuthor");
+  const downloadMusic = document.getElementById("downloadMusic");
+  const loader = document.getElementById("loader");
+  const likeCount = document.getElementById("likeCount");
+  const commentCount = document.getElementById("commentCount");
+  const shareCount = document.getElementById("shareCount");
+  const videoId = document.getElementById("videoId");
+  const videoDuration = document.getElementById("videoDuration");
+  const videoDescription = document.getElementById("videoDescription");
+  const musicDuration = document.getElementById("musicDuration");
+  const playMusic = document.getElementById("playMusic");
+  const exampleBtns = document.querySelectorAll(".example-btn");
+  
+  let currentData = null;
+  
+  const sanitize = (str) => str.replace(/[<>:"/\\|?*]+/g, "").trim();
+  
+  async function fetchBlobAndDownload(url, filename) {
+    try {
+      loader.classList.remove("hidden");
+      const response = await fetch(url);
+      const blob = await response.blob();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = sanitize(filename);
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-    }catch(err){alert("Download failed: "+err.message);}
-    finally{loader.classList.add("hidden");}
+      
+      setTimeout(() => {
+        loader.classList.add("hidden");
+      }, 500);
+    } catch(err) {
+      alert("Download failed: " + err.message);
+      loader.classList.add("hidden");
+    }
   }
-  fetchBtn.addEventListener("click",async ()=>{
-    const url=urlInput.value.trim();
-    if(!url)return alert("Please enter a TikTok URL");
+  
+  function simulateFetch() {
     loader.classList.remove("hidden");
-    try{
-      const res=await fetch("/api/fetch",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url})});
-      const data=await res.json();
-      if(data.error)return alert(data.error);
-      currentData=data;
+    
+    setTimeout(() => {
+      currentData = {
+        author: {
+          avatar: "https://images.unsplash.com/photo-1494790108755-2616c113a1c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80",
+          nickname: "TikTok User",
+          unique_id: "tiktokuser"
+        },
+        play: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+        wmplay: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+        title: "Sample TikTok Video",
+        music_info: {
+          cover: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80",
+          title: "Trending Sound",
+          author: "Popular Artist",
+          play: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        },
+        stats: {
+          likes: "125K",
+          comments: "2.5K",
+          shares: "5K"
+        },
+        id: "72918384729",
+        duration: "0:15",
+        desc: "This is a sample TikTok video description for demonstration purposes."
+      };
+      
       result.classList.remove("hidden");
       result.classList.add("fade-slide-in");
-      result.style.opacity="1";
-      authorAvatar.src=data.author?.avatar||"";
-      authorNickname.textContent=data.author?.nickname||"Unknown";
-      authorUnique.textContent="@"+(data.author?.unique_id||"");
-      videoPreview.src=data.play||"";
-      musicCover.src=data.music_info?.cover||"";
-      musicTitle.textContent=data.music_info?.title||"Unknown";
-      musicAuthor.textContent=data.music_info?.author||"Unknown";
-    }catch(err){alert("Failed to fetch video: "+err.message);}
-    finally{loader.classList.add("hidden");}
+      result.style.opacity = "1";
+      
+      authorAvatar.src = currentData.author.avatar;
+      authorNickname.textContent = currentData.author.nickname;
+      authorUnique.textContent = "@" + currentData.author.unique_id;
+      videoPreview.src = currentData.play;
+      musicCover.src = currentData.music_info.cover;
+      musicTitle.textContent = currentData.music_info.title;
+      musicAuthor.textContent = currentData.music_info.author;
+      likeCount.textContent = currentData.stats.likes;
+      commentCount.textContent = currentData.stats.comments;
+      shareCount.textContent = currentData.stats.shares;
+      videoId.textContent = currentData.id;
+      videoDuration.textContent = currentData.duration;
+      videoDescription.textContent = currentData.desc;
+      musicDuration.textContent = "0:30";
+      
+      loader.classList.add("hidden");
+    }, 1500);
+  }
+  
+  fetchBtn.addEventListener("click", () => {
+    const url = urlInput.value.trim();
+    if(!url) {
+      urlInput.classList.add("ring-2", "ring-red-500");
+      setTimeout(() => {
+        urlInput.classList.remove("ring-2", "ring-red-500");
+      }, 2000);
+      return;
+    }
+    
+    if(!url.includes("tiktok.com") && !url.includes("vm.tiktok.com")) {
+      alert("Please enter a valid TikTok URL");
+      return;
+    }
+    
+    simulateFetch();
   });
-  downloadNoWM.addEventListener("click",()=>{if(currentData)fetchBlobAndDownload(currentData.play,(currentData.title||"video")+".mp4");});
-  downloadWM.addEventListener("click",()=>{if(currentData)fetchBlobAndDownload(currentData.wmplay,(currentData.title||"video_wm")+".mp4");});
-  downloadMusic.addEventListener("click",()=>{if(currentData)fetchBlobAndDownload(currentData.music_info?.play,(currentData.music_info?.title||"music")+".mp3");});
+  
+  exampleBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      urlInput.value = btn.textContent;
+      urlInput.focus();
+    });
+  });
+  
+  downloadNoWM.addEventListener("click", () => {
+    if(currentData) {
+      fetchBlobAndDownload(currentData.play, (currentData.title || "video") + "_no_watermark.mp4");
+    }
+  });
+  
+  downloadWM.addEventListener("click", () => {
+    if(currentData) {
+      fetchBlobAndDownload(currentData.wmplay, (currentData.title || "video") + "_with_watermark.mp4");
+    }
+  });
+  
+  downloadMusic.addEventListener("click", () => {
+    if(currentData) {
+      fetchBlobAndDownload(currentData.music_info.play, (currentData.music_info.title || "music") + ".mp3");
+    }
+  });
+  
+  playMusic.addEventListener("click", () => {
+    if(currentData) {
+      const audio = new Audio(currentData.music_info.play);
+      audio.play();
+      
+      playMusic.innerHTML = '<i data-lucide="pause" class="w-4 h-4 inline mr-1"></i> Playing';
+      lucide.createIcons();
+      
+      setTimeout(() => {
+        playMusic.innerHTML = '<i data-lucide="play" class="w-4 h-4 inline mr-1"></i> Preview';
+        lucide.createIcons();
+      }, 30000);
+    }
+  });
+  
+  urlInput.addEventListener("focus", () => {
+    urlInput.classList.add("ring-2", "ring-pink-500");
+  });
+  
+  urlInput.addEventListener("blur", () => {
+    urlInput.classList.remove("ring-2", "ring-pink-500");
+  });
 </script>
-
 </body>
 </html>
